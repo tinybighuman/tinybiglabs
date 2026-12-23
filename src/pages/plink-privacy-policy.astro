@@ -1,0 +1,42 @@
+---
+import ContentPage from '../layouts/ContentPage.astro';
+---
+
+<ContentPage
+  title="Privacy Policy · Plink · Tiny Big Labs"
+  description="Privacy Policy for Plink: Guitar Tuner — Tiny Big Labs"
+  heading="Privacy Policy for Plink"
+  subheading="Effective date: 23 December 2026"
+>
+  <section>
+    <h2>Overview</h2>
+    <p>Plink: Guitar Tuner is an iPhone tuner for guitar and ukulele, made by Tiny Big Labs. The app does not collect any data about you. It has no accounts, analytics, ads, third-party SDKs or in-app purchases, and it makes no network calls.</p>
+  </section>
+
+  <section>
+    <h2>Microphone</h2>
+    <p>Plink uses your iPhone's microphone to detect the pitch of your instrument. Audio is processed on your device. It is not recorded, stored or sent anywhere.</p>
+    <p>You can turn microphone access off at any time in the iPhone Settings app. Plink cannot detect pitch without it.</p>
+  </section>
+
+  <section>
+    <h2>Data stored on your device</h2>
+    <p>Plink saves only the instrument and tuning you last chose, so they are ready next time. This stays on your device and is not sent to us.</p>
+  </section>
+
+  <section>
+    <h2>Changes to this policy</h2>
+    <p>If Plink's handling of data changes, we will update this page and the effective date.</p>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>If you have a question about this policy, send us a message using the form below. The form is handled by Formspree, a third-party service. We use your email address and message only to deal with your enquiry.</p>
+    <form action="https://formspree.io/f/meenvyne" method="POST" class="contact-form">
+      <input type="hidden" name="_subject" value="Plink privacy policy enquiry" />
+      <input type="email" name="email" placeholder="Your email" aria-label="Your email" required />
+      <textarea name="message" placeholder="Your message" aria-label="Your message" rows="4" required></textarea>
+      <button type="submit">Send message</button>
+    </form>
+  </section>
+</ContentPage>
