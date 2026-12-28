@@ -1,4 +1,4 @@
-// Files a feedback report from the Plink app as a Linear issue in Triage, in the Plink project.
+// Files a feedback report from the Plink app or this site's /plink/feedback form as a Linear issue in Triage, in the Plink project.
 //
 // Netlify env vars:
 //   LINEAR_CLIENT_ID      Client ID of the "Plink Feedback" Linear OAuth app
@@ -26,11 +26,11 @@ function json(data, status = 200) {
 
 export default async (req) => {
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
-  // The app sends no Origin header. Browsers always send one on a cross-site POST,
-  // so a website cannot use this. It is not a secret.
-  if (req.headers.get('origin') || req.headers.get('x-plink-client') !== 'ios') {
-    return json({ error: 'Forbidden' }, 403);
-  }
+  // Browsers always send an Origin header on a POST, so only a page on this site can use this.
+  // The app sends no Origin, but its own header. Neither is a secret.
+  const origin = req.headers.get('origin');
+  const allowed = origin ? origin === new URL(req.url).origin : req.headers.get('x-plink-client') === 'ios';
+  if (!allowed) return json({ error: 'Forbidden' }, 403);
 
   let form;
   try {
@@ -61,7 +61,7 @@ export default async (req) => {
     for (const [index, file] of files.entries()) {
       images.push(await upload(token, file, `screenshot-${index + 1}.jpg`));
     }
-    await createIssue(token, { type, title: title.trim(), description, email, images });
+    await createIssue(token, { type, title: title.trim(), description, email, images, source: origin ? 'website' : 'app' });
   } catch (err) {
     console.error('Linear failed:', err?.message);
     return json({ error: 'Failed to create issue' }, 502);
@@ -140,13 +140,13 @@ async function upload(token, file, filename) {
   }
 }
 
-async function createIssue(token, { type, title, description, email, images }) {
+async function createIssue(token, { type, title, description, email, images, source }) {
   // The person's text is untrusted. Quote it so it reads as data.
   const quoted = description.trim()
     ? description.trim().split('\n').map((line) => `> ${line}`).join('\n')
     : '_No description._';
   const body = [
-    `**${type === 'bug' ? 'Bug report' : 'Feature request'}** from the Plink app.`,
+    `**${type === 'bug' ? 'Bug report' : 'Feature request'}** from the Plink ${source}.`,
     quoted,
     images.length ? `**Attachments**\n\n${images.join('\n')}` : '',
     email ? `Email: ${email}` : '',
