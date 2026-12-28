@@ -25,6 +25,10 @@ src/
       privacy-policy.astro
       feedback.astro
       support.astro
+    plink/
+      feedback.astro    # Posts to /api/plink/feedback
+      support.astro     # Support URL for the App Store listing
+    plink-privacy-policy.astro
   components/
     DotPattern.astro    # Canvas-based animated dot grid background
   styles/
@@ -33,6 +37,7 @@ src/
 netlify/
   functions/
     create-issue.js     # Serverless function: posts feedback to GitHub Issues
+    plink-feedback.mjs  # Serverless function: files Plink feedback in Linear
 public/
   .well-known/apple-app-site-association  # Universal Links config for Beanie
 ```
@@ -88,6 +93,8 @@ Canvas text-mist background on the landing page: a fixed grid of DM Mono charact
 ## Netlify functions
 
 `netlify/functions/create-issue.js` — receives POST from the feedback form and opens a GitHub Issue. Requires `GITHUB_TOKEN` and `GITHUB_REPO` env vars set in Netlify dashboard.
+
+`netlify/functions/plink-feedback.mjs` — receives POST from the Plink app and `/plink/feedback`, and files a Linear issue. Its env vars are listed at the top of the file. Check it with `node scripts/check-plink-feedback.mjs`.
 
 ## Deployment
 

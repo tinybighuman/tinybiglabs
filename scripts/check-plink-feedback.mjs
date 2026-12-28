@@ -40,4 +40,8 @@ assert.equal((await post({ description: 'line one' }, app, [jpeg()])).status, 20
 assert.equal(uploads, 1);
 assert.equal(input.projectId, 'e6dbbd87-dd83-433f-88f8-e649a27b0aac');
 assert.match(input.description, /the Plink app[\s\S]*> line one[\s\S]*!\[screenshot-1\.jpg\]/);
+assert.equal((await post({}, { origin: 'https://evil.com' })).status, 403, 'another site without the app header');
+assert.equal((await post({}, { origin: 'https://x' })).status, 201, 'the form on this site');
+assert.equal(input.projectId, 'e6dbbd87-dd83-433f-88f8-e649a27b0aac');
+assert.match(input.description, /the Plink website/);
 console.log('all checks pass');

@@ -1,0 +1,96 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro';
+---
+
+<ContentPage
+  title="Feedback · Plink · Tiny Big Labs"
+  description="Report a problem or suggest an idea for Plink: Guitar Tuner — Tiny Big Labs"
+  heading="Plink Feedback"
+  subheading="Help make Plink better"
+>
+  <section>
+    <h2>Send feedback</h2>
+    <p>Found a problem or have an idea? Tell us here. For help with the microphone, see <a href="/plink/support">Plink Support</a>.</p>
+
+    <form class="contact-form" id="feedback-form">
+      <fieldset>
+        <legend>Type</legend>
+        <label><input type="radio" name="type" value="bug" required checked /> Problem</label>
+        <label><input type="radio" name="type" value="enhancement" /> Idea</label>
+      </fieldset>
+
+      <label for="title">Title</label>
+      <input type="text" id="title" name="title" placeholder="Short summary" maxlength="100" required autocomplete="off" />
+
+      <label for="description">Description (optional)</label>
+      <textarea id="description" name="description" placeholder="What happened, and what did you expect? For a problem, include your iPhone model and iOS version." rows="5" maxlength="4500"></textarea>
+
+      <label for="email">Email for a reply (optional)</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" maxlength="254" autocomplete="email" />
+
+      <!-- Bots fill this in. People do not see it. -->
+      <input type="text" name="_honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
+
+      <p>We use your email address only to reply. See the <a href="/plink-privacy-policy">privacy policy</a>.</p>
+      <button type="submit">Send feedback</button>
+      <p id="form-status" role="status"></p>
+    </form>
+  </section>
+</ContentPage>
+
+<script is:inline>
+  const form = document.getElementById('feedback-form');
+  const button = form.querySelector('button');
+  const status = document.getElementById('form-status');
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    button.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/plink/feedback', { method: 'POST', body: new FormData(form) });
+      if (res.ok) {
+        form.reset();
+        status.textContent = 'Thank you. Your feedback reached us.';
+      } else if (res.status === 429) {
+        status.textContent = 'Too many reports in a short time. Wait a minute, then try again.';
+      } else {
+        const { error } = res.status === 400 ? await res.json() : {};
+        status.textContent = error ? `${error}.` : "Couldn't send your feedback. Try again later.";
+      }
+    } catch {
+      status.textContent = "Couldn't send your feedback. Check your connection and try again.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  fieldset {
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend,
+  label {
+    font-size: 0.8rem;
+    color: var(--fog);
+  }
+
+  legend { margin-bottom: 0.35rem; }
+
+  .contact-form input[type='radio'] {
+    width: auto;
+    margin-right: 0.35rem;
+    accent-color: var(--violet);
+    outline: revert;
+  }
+
+  button:disabled { opacity: 0.5; }
+
+  #form-status { color: var(--white); }
+</style>
