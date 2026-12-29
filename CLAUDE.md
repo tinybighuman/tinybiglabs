@@ -31,6 +31,7 @@ src/
     plink-privacy-policy.astro
   components/
     DotPattern.astro    # Canvas-based animated dot grid background
+    SocialLinks.astro   # GitHub, Instagram, Threads, Bluesky icons (home page and content footer)
   styles/
     global.css          # Base reset, html/body, font defaults (DM Mono)
     content.css         # Shared styles for all ContentPage-based pages

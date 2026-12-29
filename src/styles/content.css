@@ -98,6 +98,11 @@ a:hover {
 }
 
 footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
   padding-top: 2rem;
   border-top: 1px solid var(--line);
 }
@@ -106,6 +111,11 @@ footer p {
   font-size: 0.75rem;
   color: var(--vapour);
   line-height: 1.6;
+}
+
+/* Line the icons up with the text column, not their 44px tap areas */
+footer .social {
+  margin-inline: -12px;
 }
 
 /* Contact form — used on support and privacy-policy pages */
