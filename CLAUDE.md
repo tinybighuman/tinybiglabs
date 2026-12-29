@@ -38,6 +38,9 @@ netlify/
   functions/
     create-issue.js     # Serverless function: posts feedback to GitHub Issues
     plink-feedback.mjs  # Serverless function: files Plink feedback in Linear
+    plink-testflight-feedback.mjs  # Webhook: files Plink's TestFlight feedback in Linear
+  lib/
+    linear.mjs          # Linear token, requests and IDs for both Plink functions
 public/
   .well-known/apple-app-site-association  # Universal Links config for Beanie
 ```
@@ -95,6 +98,8 @@ Canvas text-mist background on the landing page: a fixed grid of DM Mono charact
 `netlify/functions/create-issue.js` — receives POST from the feedback form and opens a GitHub Issue. Requires `GITHUB_TOKEN` and `GITHUB_REPO` env vars set in Netlify dashboard.
 
 `netlify/functions/plink-feedback.mjs` — receives POST from the Plink app and `/plink/feedback`, and files a Linear issue. Its env vars are listed at the top of the file. Check it with `node scripts/check-plink-feedback.mjs`.
+
+`netlify/functions/plink-testflight-feedback.mjs` — receives App Store Connect webhooks at `/api/plink/testflight-feedback` and files each TestFlight screenshot or crash report as a Linear issue. Its env vars are listed at the top of the file. Check it with `node scripts/check-plink-testflight-feedback.mjs`. Beanie's version is in the `thebeanieapp` repo.
 
 ## Deployment
 
