@@ -7,11 +7,11 @@ import ContactForm from '../components/ContactForm.astro';
   title="Privacy Policy · Plink · Tiny Big Labs"
   description="How Plink: Guitar Tuner handles your data. Audio is processed on your device and never recorded or sent. No accounts, analytics or ads."
   heading="Privacy Policy for Plink"
-  subheading="Effective date: 28 December 2026"
+  subheading="Effective date: 29 December 2026"
 >
   <section>
     <h2>Overview</h2>
-    <p>Plink: Guitar Tuner is a tuner for guitar, bass and ukulele on iPhone and iPad, made by Tiny Big Labs. It has no accounts, analytics, ads, third-party SDKs or in-app purchases. It goes online only when you tap Send on the feedback form.</p>
+    <p>Plink: Guitar Tuner is a tuner for guitar, bass and ukulele on iPhone and iPad, made by Tiny Big Labs. It has no accounts, analytics, ads, third-party SDKs or in-app purchases. It goes online only when you tap Send on the feedback form or Send Report on a crash report.</p>
   </section>
 
   <section>
@@ -22,14 +22,15 @@ import ContactForm from '../components/ContactForm.astro';
 
   <section>
     <h2>Data stored on your device</h2>
-    <p>Plink saves your choices, such as the instrument, tuning and settings, so they are ready next time. They stay on your device.</p>
+    <p>Plink saves your choices, such as the instrument, tuning and settings, so they are ready next time. It also saves a note that it is running, so it can tell after a crash that it closed early. All of this stays on your device.</p>
   </section>
 
   <section>
     <h2>Feedback you send</h2>
-    <p>A report contains its type (bug, idea or feedback), your title and description, any screenshots you add, your email address if you enter one, the app version and build, your device model and iOS or iPadOS version, and the instrument and tuning you chose. It never contains audio.</p>
+    <p>A feedback report contains its type (bug, idea or feedback), your title and description, any screenshots you add, your email address if you enter one, the app version and build, your device model and iOS or iPadOS version, and the instrument and tuning you chose. It never contains audio.</p>
+    <p>If Plink crashes, you can choose to send a crash report. It is sent only when you tap Send Report. It contains your notes, your email address if you enter one, the app version and build, your device model and iOS or iPadOS version, and the crash diagnostic that iOS or iPadOS provides, when there is one. It never contains audio.</p>
     <p>A report from the <a href="/plink/feedback/">feedback form on this website</a> contains only what you enter in the form.</p>
-    <p>Both kinds of report go through our website, hosted by Netlify, to Linear, the service we use to track issues. We use them only to fix and improve Plink, and your email address only to reply. To have a report deleted, contact us with the form below.</p>
+    <p>All of these reports go through our website, hosted by Netlify, to Linear, the service we use to track issues. We use them only to fix and improve Plink, and your email address only to reply. To have a report deleted, contact us with the form below.</p>
   </section>
 
   <section>

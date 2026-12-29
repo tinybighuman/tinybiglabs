@@ -12,6 +12,7 @@ const MAX_DESCRIPTION = 5000;
 const MAX_EMAIL = 254;
 const MAX_FILES = 3;
 const MAX_FILES_BYTES = 5 * 1024 * 1024;
+const JSON_TYPE = 'application/json';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Linear label IDs. These are not secret.
@@ -45,21 +46,29 @@ export default async (req) => {
   if (!title.trim() || title.length > MAX_TITLE) return json({ error: 'Invalid title' }, 400);
   if (description.length > MAX_DESCRIPTION) return json({ error: 'Description is too long' }, 400);
   if (email && (email.length > MAX_EMAIL || !EMAIL_RE.test(email))) return json({ error: 'Invalid email' }, 400);
-  // The app sends screenshots as JPEG only.
-  if (files.length > MAX_FILES || files.some((f) => f.type !== 'image/jpeg')) {
+  // The app sends screenshots as JPEG only, and at most one crash diagnostic as JSON. The website form sends no JSON.
+  const diagnostics = files.filter((f) => f.type === JSON_TYPE);
+  if (files.length > MAX_FILES || files.some((f) => f.type !== 'image/jpeg' && f.type !== JSON_TYPE)) {
     return json({ error: 'Attach up to 3 JPEG images' }, 400);
   }
+  if (diagnostics.length > (origin ? 0 : 1)) return json({ error: 'Invalid crash diagnostic' }, 400);
   if (files.reduce((sum, f) => sum + f.size, 0) > MAX_FILES_BYTES) {
     return json({ error: 'Attachments must be under 5 MB in total' }, 400);
+  }
+  try {
+    for (const file of diagnostics) JSON.parse(await file.text());
+  } catch {
+    return json({ error: 'Invalid crash diagnostic' }, 400);
   }
 
   try {
     const token = await linearToken();
-    const images = [];
+    const attachments = [];
     for (const [index, file] of files.entries()) {
-      images.push(await upload(token, file, `screenshot-${index + 1}.jpg`));
+      const filename = file.type === JSON_TYPE ? 'crash-diagnostic.json' : `screenshot-${index + 1}.jpg`;
+      attachments.push(await upload(token, file, filename));
     }
-    await createIssue(token, { type, title: title.trim(), description, email, images, source: origin ? 'website' : 'app' });
+    await createIssue(token, { type, title: title.trim(), description, email, attachments, source: origin ? 'website' : 'app' });
   } catch (err) {
     console.error('Linear failed:', err?.message);
     return json({ error: 'Failed to create issue' }, 502);
@@ -67,7 +76,7 @@ export default async (req) => {
   return json({ ok: true }, 201);
 };
 
-// A failed screenshot is noted in the issue instead of dropping the whole report.
+// A failed upload is noted in the issue instead of dropping the whole report.
 async function upload(token, file, filename) {
   try {
     const data = await graphql(
@@ -91,14 +100,14 @@ async function upload(token, file, filename) {
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     if (!put.ok) throw new Error(`linear_upload_${put.status}`);
-    return `![${filename}](${assetUrl})`;
+    return `${file.type === JSON_TYPE ? '' : '!'}[${filename}](${assetUrl})`;
   } catch (err) {
     console.error('Upload failed:', err?.message);
     return `- ${filename} (upload failed)`;
   }
 }
 
-async function createIssue(token, { type, title, description, email, images, source }) {
+async function createIssue(token, { type, title, description, email, attachments, source }) {
   // The person's text is untrusted. Quote it so it reads as data.
   const quoted = description.trim()
     ? description.trim().split('\n').map((line) => `> ${line}`).join('\n')
@@ -106,7 +115,7 @@ async function createIssue(token, { type, title, description, email, images, sou
   const body = [
     `**${type === 'bug' ? 'Bug report' : 'Feature request'}** from the Plink ${source}.`,
     quoted,
-    images.length ? `**Attachments**\n\n${images.join('\n')}` : '',
+    attachments.length ? `**Attachments**\n\n${attachments.join('\n')}` : '',
     email ? `Email: ${email}` : '',
   ]
     .filter(Boolean)
