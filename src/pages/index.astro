@@ -65,6 +65,7 @@ const help = [
         <span class="w1">tiny</span> <span class="w2">big</span> <span class="w3">labs</span>
       </h1>
       <p>Building something new.</p>
+      <SocialLinks />
     </header>
 
     <main>
@@ -95,7 +96,6 @@ const help = [
 
     <footer>
       <p>Made in London</p>
-      <SocialLinks />
     </footer>
   </div>
 </Base>
@@ -212,6 +212,10 @@ const help = [
     font-weight: 400;
   }
 
+  header :global(.social) {
+    margin-top: -14px;
+  }
+
   header p {
     font-size: 1.125rem;
     color: #cbc7c0;
@@ -314,12 +318,8 @@ const help = [
   }
 
   footer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 20px;
-    padding-left: 8px;
+    margin-top: 28px;
+    text-align: center;
     font-size: 0.8125rem;
     color: #a8a49c;
   }
