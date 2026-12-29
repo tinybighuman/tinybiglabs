@@ -219,7 +219,10 @@
   }
 
   resize();
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', () => {
+    resize();
+    if (reduceMotion) requestAnimationFrame(frame); // no loop is running to repaint the cleared canvas
+  });
   document.fonts.ready.then(() => requestAnimationFrame(frame));
 })();
 </script>

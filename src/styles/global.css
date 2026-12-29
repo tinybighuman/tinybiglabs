@@ -4,16 +4,18 @@
 
 @font-face {
   font-family: 'iA Writer Quattro V';
-  src: url('/fonts/iAWriterQuattroV.ttf') format('truetype');
+  src: url('/fonts/iAWriterQuattroV.woff2') format('woff2');
   font-weight: 400 700;
   font-display: swap;
 }
 
 :root {
+  color-scheme: dark;
   --ink: #141210;
   --surface: #1c1a17;
   --surface-hover: #24211d;
   --line: rgba(255, 255, 255, 0.09);
+  --field-line: #6f6b64; /* input borders: 3:1 on --ink and --surface */
   --vapour: #96928a;
   --fog: #aaaaaa;
   --white: #ffffff;
@@ -24,6 +26,11 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+
+:focus-visible {
+  outline: 2px solid var(--violet-light);
+  outline-offset: 2px;
+}
 
 html {
   margin: 0;

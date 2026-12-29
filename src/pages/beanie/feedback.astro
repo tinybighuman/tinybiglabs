@@ -4,7 +4,7 @@ import ContentPage from '../../layouts/ContentPage.astro';
 
 <ContentPage
   title="Feedback · Beanie · Tiny Big Labs"
-  description="Share feedback about Beanie — Tiny Big Labs"
+  description="Report a bug or request a feature for Beanie, the coffee tracking app by Tiny Big Labs. Leave your email if you would like a reply."
   heading="Beanie Feedback"
   subheading="Help make Beanie better"
 >
@@ -12,11 +12,11 @@ import ContentPage from '../../layouts/ContentPage.astro';
     <h2>Send feedback</h2>
     <p>Found a bug or have a feature idea? Let me know.</p>
 
-    <form class="feedback-form" id="feedback-form" novalidate>
+    <form class="feedback-form" id="feedback-form">
 
-      <div class="field">
-        <label>Type</label>
-        <div class="radio-group" role="radiogroup" aria-label="Feedback type">
+      <fieldset class="field">
+        <legend>Type</legend>
+        <div class="radio-group">
           <label class="radio-label">
             <input type="radio" name="type" value="bug" required />
             Bug report
@@ -26,10 +26,10 @@ import ContentPage from '../../layouts/ContentPage.astro';
             Feature request
           </label>
         </div>
-      </div>
+      </fieldset>
 
       <div class="field">
-        <label for="title">Title <span aria-hidden="true">*</span></label>
+        <label for="title">Title</label>
         <input
           type="text"
           id="title"
@@ -39,11 +39,11 @@ import ContentPage from '../../layouts/ContentPage.astro';
           required
           autocomplete="off"
         />
-        <span class="char-count" id="title-count" aria-live="polite">0 / 100</span>
+        <span class="char-count" id="title-count">0 / 100</span>
       </div>
 
       <div class="field">
-        <label for="description">Description</label>
+        <label for="description">Description (optional)</label>
         <textarea
           id="description"
           name="description"
@@ -54,7 +54,7 @@ import ContentPage from '../../layouts/ContentPage.astro';
       </div>
 
       <div class="field">
-        <label for="email">Email <span class="optional">(optional — only if you'd like a reply)</span></label>
+        <label for="email">Email (optional — only if you'd like a reply)</label>
         <input
           type="email"
           id="email"
@@ -104,13 +104,9 @@ import ContentPage from '../../layouts/ContentPage.astro';
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const type = form.querySelector('input[name="type"]:checked')?.value;
+    const type = form.querySelector('input[name="type"]:checked').value;
     const title = titleInput.value.trim();
 
-    if (!type) {
-      showStatus('Please select a feedback type.', 'error');
-      return;
-    }
     if (!title) {
       showStatus('Please enter a title.', 'error');
       titleInput.focus();
@@ -119,7 +115,7 @@ import ContentPage from '../../layouts/ContentPage.astro';
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending…';
-    statusEl.className = 'status';
+    showStatus('', '');
 
     try {
       const res = await fetch('/api/create-issue', {
@@ -166,13 +162,20 @@ import ContentPage from '../../layouts/ContentPage.astro';
     gap: 0.35rem;
   }
 
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend { margin-bottom: 0.35rem; }
+
+  legend,
   label {
     font-size: 0.8rem;
     color: var(--vapour);
     letter-spacing: 0.02em;
   }
-
-  .optional { color: var(--vapour); opacity: 0.7; }
 
   .radio-group {
     display: flex;
@@ -200,14 +203,13 @@ import ContentPage from '../../layouts/ContentPage.astro';
   input[type="email"],
   textarea {
     background: var(--surface);
-    border: 1px solid var(--line);
+    border: 1px solid var(--field-line);
     border-radius: 10px;
     color: var(--white);
     font-size: 0.9rem;
     font-family: inherit;
     padding: 0.6rem 0.85rem;
     width: 100%;
-    outline: none;
     transition: border-color 0.2s;
     resize: vertical;
   }
@@ -228,7 +230,7 @@ import ContentPage from '../../layouts/ContentPage.astro';
   }
 
   .char-count.near-limit { color: var(--fog); }
-  .char-count.at-limit { color: #c0392b; }
+  .char-count.at-limit { color: #e07a7a; }
 
   .honeypot {
     position: absolute;
@@ -263,20 +265,21 @@ import ContentPage from '../../layouts/ContentPage.astro';
   .status {
     font-size: 0.875rem;
     line-height: 1.5;
+  }
+
+  /* Hidden with no padding, not display: none, so screen readers announce changes */
+  .status:not(:empty) {
     padding: 0.6rem 0.85rem;
     border-radius: 6px;
-    display: none;
   }
 
   .status.success {
-    display: block;
     background: #0d1f0d;
     border: 1px solid #1a3a1a;
     color: #6dbf6d;
   }
 
   .status.error {
-    display: block;
     background: #1f0d0d;
     border: 1px solid #3a1a1a;
     color: #bf6d6d;
