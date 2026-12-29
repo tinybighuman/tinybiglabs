@@ -21,11 +21,13 @@ src/
     ContentPage.astro   # Article-style pages (wordmark, h1, footer shell) — uses Base
   pages/
     index.astro         # Landing page (animated dot pattern + "tiny big labs")
+    compass.astro       # Links to every Beanie and Plink page; add new app pages here
     beanie/
       privacy-policy.astro
       feedback.astro
       support.astro
     plink/
+      index.astro       # Plink landing page
       feedback.astro    # Posts to /api/plink/feedback
       support.astro     # Support URL for the App Store listing
     plink-privacy-policy.astro
