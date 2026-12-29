@@ -5,13 +5,13 @@ import ContactForm from '../components/ContactForm.astro';
 
 <ContentPage
   title="Privacy Policy · Plink · Tiny Big Labs"
-  description="How Plink: Guitar Tuner handles your data. Audio is processed on your device and never recorded or sent. No accounts, analytics or ads."
+  description="How Plink: Guitar Tuner handles your data. Audio is processed on your device and never recorded or sent. No accounts or ads."
   heading="Privacy Policy for Plink"
   subheading="Effective date: 29 December 2026"
 >
   <section>
     <h2>Overview</h2>
-    <p>Plink: Guitar Tuner is a tuner for guitar, bass and ukulele on iPhone and iPad, made by Tiny Big Labs. It has no accounts, analytics, ads, third-party SDKs or in-app purchases. It goes online only when you tap Send on the feedback form or Send Report on a crash report.</p>
+    <p>Plink: Guitar Tuner is a tuner for guitar, bass and ukulele on iPhone and iPad, made by Tiny Big Labs. It has no accounts, ads or in-app purchases. It sends anonymous usage data, described below. It sends anything else only when you tap Send on the feedback form or Send Report on a crash report.</p>
   </section>
 
   <section>
@@ -22,7 +22,14 @@ import ContactForm from '../components/ContactForm.astro';
 
   <section>
     <h2>Data stored on your device</h2>
-    <p>Plink saves your choices, such as the instrument, tuning and settings, so they are ready next time. It also saves a note that it is running, so it can tell after a crash that it closed early. All of this stays on your device.</p>
+    <p>Plink saves your choices, such as the instrument, tuning and settings, so they are ready next time. It also saves a note that it is running, so it can tell after a crash that it closed early, and a record of when and how long you used it. These records stay on your device, except for the details listed in the next two sections.</p>
+  </section>
+
+  <section>
+    <h2>Anonymous usage data</h2>
+    <p>Plink uses TelemetryDeck, a third-party analytics service, to count how the app is used. It helps us decide what to fix and improve. We do not use it for advertising or to track you across other apps and websites.</p>
+    <p>Plink sends a signal when you open the app, answer the microphone request, tune your first string, tune all your strings or change the tuning, and when the microphone fails to start. A signal can contain the instrument and tuning you chose, when you first used Plink, how often and how long you use it, the app version, your device model, iOS or iPadOS version, language, region and time zone, screen size, and display and accessibility settings such as text size. It never contains audio.</p>
+    <p>To count devices without knowing who you are, TelemetryDeck uses an identifier that iOS or iPadOS gives to our apps on your device. It is turned into a code (hashed) before it is sent. It is not linked to your name or email address. Read the <a href="https://telemetrydeck.com/privacy/">TelemetryDeck privacy policy</a>.</p>
   </section>
 
   <section>
