@@ -20,7 +20,7 @@ src/
     Base.astro          # <html>/<head> wrapper — Google Fonts, meta, favicon
     ContentPage.astro   # Article-style pages (wordmark, h1, footer shell) — uses Base
   pages/
-    index.astro         # Landing page (animated dot pattern + "tiny big labs")
+    index.astro         # Landing page (dot pattern, tagline, glass app cards; add new apps to `apps`)
     compass.astro       # Links to every Beanie and Plink page; add new app pages here
     beanie/
       privacy-policy.astro
