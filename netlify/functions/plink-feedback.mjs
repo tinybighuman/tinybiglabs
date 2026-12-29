@@ -5,18 +5,16 @@
 //   LINEAR_CLIENT_SECRET  Its client secret
 //   LINEAR_ASSIGNEE_ID    Optional: who gets new reports
 
+import { graphql, linearToken, PROJECT_ID, TEAM_ID, TIMEOUT_MS, TRIAGE_STATE_ID } from '../lib/linear.mjs';
+
 const MAX_TITLE = 100;
 const MAX_DESCRIPTION = 5000;
 const MAX_EMAIL = 254;
 const MAX_FILES = 3;
 const MAX_FILES_BYTES = 5 * 1024 * 1024;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const TIMEOUT_MS = 8000;
 
-// Linear IDs for the Tiny Big Labs team. These are not secret.
-const TEAM_ID = 'b0f2b592-582e-44df-a0dc-e7699d2939ad';
-const PROJECT_ID = 'e6dbbd87-dd83-433f-88f8-e649a27b0aac';
-const TRIAGE_STATE_ID = '3cf15d56-127f-4bc1-8383-e1eaa7ba72dc';
+// Linear label IDs. These are not secret.
 const LABEL_USER_SUGGESTION = 'b10deba0-6646-4cfe-ac61-6ae5690ab9f6';
 const LABEL_BUG = 'eca8dfa7-145b-4384-b311-38c4eaa4b292';
 
@@ -68,46 +66,6 @@ export default async (req) => {
   }
   return json({ ok: true }, 201);
 };
-
-let cached = null; // reused while the function instance stays warm
-
-// Acting as the OAuth app makes Linear record it as the creator, so the assignee is notified.
-async function linearToken() {
-  if (cached && cached.expiresAt > Date.now()) return cached.token;
-  const { LINEAR_CLIENT_ID, LINEAR_CLIENT_SECRET } = process.env;
-  if (!LINEAR_CLIENT_ID || !LINEAR_CLIENT_SECRET) throw new Error('linear_not_configured');
-  const res = await fetch('https://api.linear.app/oauth/token', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({
-      grant_type: 'client_credentials',
-      client_id: LINEAR_CLIENT_ID.trim(),
-      client_secret: LINEAR_CLIENT_SECRET.trim(),
-      scope: 'read,write',
-    }),
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  });
-  if (!res.ok) throw new Error(`linear_token_${res.status}`);
-  const body = await res.json();
-  if (!body.access_token) throw new Error('linear_token_missing');
-  // Refresh a minute early so a request never uses a token that expires mid-flight.
-  const lifetimeMs = (Number(body.expires_in) || 3600) * 1000;
-  cached = { token: body.access_token, expiresAt: Date.now() + lifetimeMs - 60_000 };
-  return cached.token;
-}
-
-async function graphql(token, query, variables) {
-  const res = await fetch('https://api.linear.app/graphql', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-    body: JSON.stringify({ query, variables }),
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  });
-  if (!res.ok) throw new Error(`linear_${res.status}`);
-  const body = await res.json();
-  if (body.errors?.length) throw new Error('linear_query_failed');
-  return body.data;
-}
 
 // A failed screenshot is noted in the issue instead of dropping the whole report.
 async function upload(token, file, filename) {
