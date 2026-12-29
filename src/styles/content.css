@@ -126,17 +126,21 @@ footer .social {
   margin-top: 0.5rem;
 }
 
+.contact-form label {
+  font-size: 0.8rem;
+  color: var(--fog);
+}
+
 .contact-form input,
 .contact-form textarea {
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--field-line);
   border-radius: 10px;
   color: var(--white);
   font-size: 0.9rem;
   font-family: inherit;
   padding: 0.6rem 0.85rem;
   width: 100%;
-  outline: none;
   transition: border-color 0.2s;
   resize: vertical;
 }

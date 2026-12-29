@@ -1,10 +1,11 @@
 ---
 import ContentPage from '../../layouts/ContentPage.astro';
+import ContactForm from '../../components/ContactForm.astro';
 ---
 
 <ContentPage
   title="Privacy Policy · Beanie · Tiny Big Labs"
-  description="Privacy Policy for Beanie — Tiny Big Labs"
+  description="How Beanie handles your data: no accounts and no third-party trackers. Your coffee library stays on your device and in your own iCloud account."
   heading="Privacy Policy for Beanie"
   subheading="Last updated: May 2026"
 >
@@ -36,10 +37,6 @@ import ContentPage from '../../layouts/ContentPage.astro';
   <section>
     <h2>Contact</h2>
     <p>If you have any questions about this policy, use the form below to get in touch.</p>
-    <form action="https://formspree.io/f/meenvyne" method="POST" class="contact-form">
-      <input type="email" name="email" placeholder="Your email" required />
-      <textarea name="message" placeholder="Your message" rows="4" required></textarea>
-      <button type="submit">Send message</button>
-    </form>
+    <ContactForm subject="Beanie privacy policy enquiry" />
   </section>
 </ContentPage>

@@ -1,20 +1,17 @@
 ---
 import ContentPage from '../../layouts/ContentPage.astro';
+import ContactForm from '../../components/ContactForm.astro';
 ---
 
 <ContentPage
   title="Support · Beanie · Tiny Big Labs"
-  description="Support for Beanie — Tiny Big Labs"
+  description="Get help with Beanie, the coffee tracking app by Tiny Big Labs. Ask a question, report a bug or share feedback, and we will get back to you."
   heading="Beanie Support"
   subheading="We're here to help"
 >
   <section>
     <h2>Get in touch</h2>
     <p>Have a question, found a bug, or want to share feedback? Send us a message and we'll get back to you.</p>
-    <form action="https://formspree.io/f/meenvyne" method="POST" class="contact-form">
-      <input type="email" name="email" placeholder="Your email" required />
-      <textarea name="message" placeholder="Your message" rows="5" required></textarea>
-      <button type="submit">Send message</button>
-    </form>
+    <ContactForm subject="Beanie support" />
   </section>
 </ContentPage>

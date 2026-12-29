@@ -1,7 +1,7 @@
 ---
 ---
 
-<canvas id="dot-canvas" class="fixed inset-0 w-full h-full -z-10" aria-hidden="true"></canvas>
+<canvas id="dot-canvas" class="fixed inset-x-0 top-0 w-full h-screen -z-10" style="height: 100lvh" aria-hidden="true"></canvas>
 
 <script is:inline>
 (function () {
@@ -44,8 +44,10 @@
 
   function resize() {
     const dpr = window.devicePixelRatio || 1;
-    W = window.innerWidth;
-    H = window.innerHeight;
+    // the canvas is 100lvh tall, so a phone's toolbar hiding on scroll must not reset the text
+    if (W === canvas.clientWidth && H === canvas.clientHeight) return;
+    W = canvas.clientWidth;
+    H = canvas.clientHeight;
     canvas.width  = W * dpr;
     canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -149,6 +151,10 @@
 
   window.addEventListener('pointermove', e => { mouse = { x: e.clientX, y: e.clientY }; });
   document.addEventListener('pointerleave', () => { mouse = null; });
+  // a finger has no resting position: stop revealing text once it lifts or starts a scroll
+  for (const type of ['pointerup', 'pointercancel']) {
+    window.addEventListener(type, e => { if (e.pointerType !== 'mouse') mouse = null; });
+  }
   window.addEventListener('pointerdown', e => {
     waves.push({ x: e.clientX, y: e.clientY, r: 0 });
   });
@@ -219,7 +225,10 @@
   }
 
   resize();
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', () => {
+    resize();
+    if (reduceMotion) requestAnimationFrame(frame); // no loop is running to repaint the cleared canvas
+  });
   document.fonts.ready.then(() => requestAnimationFrame(frame));
 })();
 </script>

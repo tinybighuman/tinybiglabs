@@ -2,22 +2,82 @@
 import Base from '../layouts/Base.astro';
 import DotPattern from '../components/DotPattern.astro';
 import Symbol from '../components/Symbol.astro';
-import SocialLinks from '../components/SocialLinks.astro';
+import SocialLinks, { links } from '../components/SocialLinks.astro';
+
+const organisation = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Tiny Big Labs',
+  url: Astro.site,
+  logo: new URL('/apple-touch-icon.png', Astro.site),
+  sameAs: links.map(({ href }) => href),
+};
+
+const apps = [
+  {
+    name: 'Beanie',
+    summary: 'Track every coffee bean you brew.',
+    link: { label: 'Open Beanie', href: 'https://thebeanieapp.com' },
+    icon: '/home/beanie-icon.png',
+    shot: { src: '/home/beanie-library.jpg', alt: 'Beanie on iPhone, showing a library of coffee bags.', width: 580, height: 1020 },
+    glow: 'rgba(238, 96, 95, 0.34)',
+    pages: { Support: '/beanie/support/', Feedback: '/beanie/feedback/', Privacy: '/beanie/privacy-policy/' },
+  },
+  {
+    name: 'Plink',
+    summary: 'Tune your guitar, bass or ukulele.',
+    status: 'Coming to the App Store',
+    link: { label: 'Meet Plink', href: '/plink/' },
+    icon: '/plink/icon.png',
+    shot: { src: '/plink/in-tune.jpg', alt: 'Plink on iPhone: the D string is in tune, and the screen is green.', width: 552, height: 1200, framed: true },
+    glow: 'rgba(94, 173, 139, 0.4)',
+    pages: { Support: '/plink/support/', Feedback: '/plink/feedback/', Privacy: '/plink-privacy-policy/' },
+  },
+];
+
 ---
 
-<Base title="Tiny Big Labs" description="Small apps that do one thing well. Made in London.">
+<Base
+  title="Tiny Big Labs · Building something new"
+  description="Tiny Big Labs makes small apps: Beanie, for tracking the coffee beans you brew, and Plink, a tuner for guitar, bass and ukulele. Made in London."
+>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(organisation)} />
   <DotPattern />
 
-  <main>
-    <Symbol class="symbol" />
-    <h1 class="wordmark">
-      <span class="w1">tiny</span> <span class="w2">big</span> <span class="w3">labs</span>
-    </h1>
-    <div class="links">
-      <a class="app" href="https://thebeanieapp.com">Beanie: track every bean you brew</a>
+  <div class="page">
+    <header>
+      <Symbol class="symbol" />
+      <h1 class="wordmark">
+        <span class="w1">tiny</span> <span class="w2">big</span> <span class="w3">labs</span>
+      </h1>
+      <p>Building something new.</p>
       <SocialLinks />
-    </div>
-  </main>
+    </header>
+
+    <main>
+      {apps.map(({ name, summary, status, link, icon, shot, glow, pages }) => (
+        <article class="glass" style={`--glow: ${glow}`}>
+          <div class="body">
+            <div class="about">
+              <img src={icon} alt="" width="64" height="64" />
+              <h2>{name}</h2>
+              <p>{summary}</p>
+              {status && <p class="hint">{status}</p>}
+              <a class="glass button" href={link.href}>{link.label}</a>
+            </div>
+            <img class:list={['shot', { framed: shot.framed }]} src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} />
+          </div>
+          <nav aria-label={`${name} help`}>
+            {Object.entries(pages).map(([label, href]) => <a href={href}>{label}</a>)}
+          </nav>
+        </article>
+      ))}
+    </main>
+
+    <footer>
+      <p>Made in London</p>
+    </footer>
+  </div>
 </Base>
 
 <script>
@@ -35,60 +95,211 @@ import SocialLinks from '../components/SocialLinks.astro';
 
 <style>
   body {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100dvh;
-    height: -webkit-fill-available;
+    overflow: hidden auto;
   }
 
-  main {
+  .page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  a {
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  p, h1, h2 {
+    margin: 0;
+  }
+
+  /* Glass card with Beanie's hairline: faint at the top, brightest on the bottom rim */
+  .glass {
     position: relative;
-    z-index: 10;
+    background: rgba(30, 27, 24, 0.42);
+    -webkit-backdrop-filter: blur(7px) saturate(1.6);
+    backdrop-filter: blur(7px) saturate(1.6);
+    border-radius: 24px;
+  }
+
+  .glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.26));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+
+  header {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4.25vmin;
-    user-select: none;
-    -webkit-user-select: none;
+    justify-content: center;
+    gap: min(26px, 4svh);
+    min-height: min(500px, 70svh);
+    padding: min(40px, 6svh) 0;
+    text-align: center;
+    /* clears the vapour behind the tagline */
+    background: radial-gradient(closest-side, var(--ink) 35%, transparent);
   }
 
-  main :global(.symbol) {
-    width: 15vmin;
-    height: 15vmin;
-    color: var(--white);
+  header :global(.symbol) {
+    width: min(104px, 20svh);
+    height: min(104px, 20svh);
     animation: symbol-tap 7s infinite;
   }
 
-  .wordmark {
-    margin: 0;
-    font-size: 8vmin;
+  h1 {
+    font-size: min(14vw, 22svh, 7rem);
     font-weight: 400;
   }
 
-  .links {
+  header :global(.social) {
+    margin-top: -14px;
+  }
+
+  header p {
+    font-size: 1.125rem;
+    color: #cbc7c0;
+  }
+
+  main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(500px, 100%), 1fr));
+    gap: 20px;
+  }
+
+  main article {
+    overflow: hidden;
+    background-image: radial-gradient(420px 380px at 82% 70%, var(--glow), transparent);
+  }
+
+  .body {
+    display: flex;
+    gap: 24px;
+    height: 440px;
+    padding: 32px 32px 0;
+    overflow: hidden;
+  }
+
+  nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line);
+  }
+
+  nav a {
+    display: grid;
+    place-items: center;
+    min-height: 52px;
+    font-size: 0.875rem;
+    transition: background 0.2s;
+  }
+
+  nav a + a {
+    border-left: 1px solid var(--line);
+  }
+
+  nav a:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  nav a:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .about {
+    flex: 1;
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding-bottom: 32px;
+  }
+
+  h2 {
+    margin-top: 8px;
+    font-family: var(--quattro);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .about p {
+    color: #cbc7c0;
+  }
+
+  .about .hint {
+    font-size: 0.8125rem;
+    color: #a8a49c;
+  }
+
+  .button {
+    display: flex;
     align-items: center;
-  }
-
-  .app {
-    padding: 12px;
+    min-height: 44px;
+    margin-top: auto;
+    padding: 0 20px;
     font-size: 0.875rem;
-    color: var(--violet-light);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    transition: color 0.2s;
+    border-radius: 999px;
+    transition: background 0.2s;
   }
 
-  .app:hover {
-    color: var(--white);
+  .button:hover {
+    background: rgba(255, 255, 255, 0.12);
   }
 
-  .app:focus-visible {
-    outline: 2px solid var(--violet-light);
-    outline-offset: -2px;
-    border-radius: 10px;
+  .shot {
+    flex: none;
+    align-self: flex-start;
+    width: 232px;
+    height: auto;
+    border-radius: 40px 40px 0 0;
+  }
+
+  .shot.framed {
+    border: 6px solid #0b0a09;
+  }
+
+  footer {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 0.8125rem;
+    color: #a8a49c;
+  }
+
+  @media (max-width: 560px) {
+    .page {
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+    }
+
+    .body {
+      flex-direction: column;
+      height: 640px;
+      padding: 24px 24px 0;
+    }
+
+    .about {
+      flex: none;
+      padding-bottom: 0;
+    }
+
+    .button {
+      margin-top: 4px;
+    }
+
+    .shot {
+      align-self: center;
+    }
   }
 
   @keyframes symbol-tap {
@@ -100,6 +311,6 @@ import SocialLinks from '../components/SocialLinks.astro';
   }
 
   @media (prefers-reduced-motion: reduce) {
-    main :global(.symbol) { animation: none; }
+    header :global(.symbol) { animation: none; }
   }
 </style>

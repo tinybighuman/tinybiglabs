@@ -1,22 +1,23 @@
 ---
 import ContentPage from '../layouts/ContentPage.astro';
+import ContactForm from '../components/ContactForm.astro';
 ---
 
 <ContentPage
   title="Privacy Policy · Plink · Tiny Big Labs"
-  description="Privacy Policy for Plink: Guitar Tuner — Tiny Big Labs"
+  description="How Plink: Guitar Tuner handles your data. Audio is processed on your device and never recorded or sent. No accounts, analytics or ads."
   heading="Privacy Policy for Plink"
   subheading="Effective date: 29 December 2026"
 >
   <section>
     <h2>Overview</h2>
-    <p>Plink: Guitar Tuner is an iPhone tuner for guitar and ukulele, made by Tiny Big Labs. It has no accounts, analytics, ads, third-party SDKs or in-app purchases. It goes online only when you tap Send on the feedback form or Send Report on a crash report.</p>
+    <p>Plink: Guitar Tuner is a tuner for guitar, bass and ukulele on iPhone and iPad, made by Tiny Big Labs. It has no accounts, analytics, ads, third-party SDKs or in-app purchases. It goes online only when you tap Send on the feedback form or Send Report on a crash report.</p>
   </section>
 
   <section>
     <h2>Microphone</h2>
-    <p>Plink uses your iPhone's microphone to detect the pitch of your instrument. Audio is processed on your device. It is not recorded, stored or sent anywhere.</p>
-    <p>You can turn microphone access off at any time in the iPhone Settings app. Plink cannot detect pitch without it.</p>
+    <p>Plink uses your device's microphone to detect the pitch of your instrument. Audio is processed on your device. It is not recorded, stored or sent anywhere.</p>
+    <p>You can turn microphone access off at any time in the Settings app on your iPhone or iPad. Plink cannot detect pitch without it.</p>
   </section>
 
   <section>
@@ -26,9 +27,9 @@ import ContentPage from '../layouts/ContentPage.astro';
 
   <section>
     <h2>Feedback you send</h2>
-    <p>A feedback report contains your text, any screenshots you add, your email address if you enter one, the app version and build, your device model and iOS version, and the instrument and tuning you chose. It never contains audio.</p>
-    <p>If Plink crashes, you can choose to send a crash report. It is sent only when you tap Send Report. It contains your notes, your email address if you enter one, the app version and build, your device model and iOS version, and the crash diagnostic that iOS provides, when there is one. It never contains audio.</p>
-    <p>A report from the <a href="/plink/feedback">feedback form on this website</a> contains only what you enter in the form.</p>
+    <p>A feedback report contains its type (bug, idea or feedback), your title and description, any screenshots you add, your email address if you enter one, the app version and build, your device model and iOS or iPadOS version, and the instrument and tuning you chose. It never contains audio.</p>
+    <p>If Plink crashes, you can choose to send a crash report. It is sent only when you tap Send Report. It contains your notes, your email address if you enter one, the app version and build, your device model and iOS or iPadOS version, and the crash diagnostic that iOS or iPadOS provides, when there is one. It never contains audio.</p>
+    <p>A report from the <a href="/plink/feedback/">feedback form on this website</a> contains only what you enter in the form.</p>
     <p>All of these reports go through our website, hosted by Netlify, to Linear, the service we use to track issues. We use them only to fix and improve Plink, and your email address only to reply. To have a report deleted, contact us with the form below.</p>
   </section>
 
@@ -40,11 +41,6 @@ import ContentPage from '../layouts/ContentPage.astro';
   <section>
     <h2>Contact</h2>
     <p>If you have a question about this policy, send us a message using the form below. The form is handled by Formspree, a third-party service. We use your email address and message only to deal with your enquiry.</p>
-    <form action="https://formspree.io/f/meenvyne" method="POST" class="contact-form">
-      <input type="hidden" name="_subject" value="Plink privacy policy enquiry" />
-      <input type="email" name="email" placeholder="Your email" aria-label="Your email" required />
-      <textarea name="message" placeholder="Your message" aria-label="Your message" rows="4" required></textarea>
-      <button type="submit">Send message</button>
-    </form>
+    <ContactForm subject="Plink privacy policy enquiry" />
   </section>
 </ContentPage>
