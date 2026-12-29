@@ -21,6 +21,7 @@ const apps = [
     icon: '/home/beanie-icon.png',
     shot: { src: '/home/beanie-library.jpg', alt: 'Beanie on iPhone, showing a library of coffee bags.', width: 580, height: 1020 },
     glow: 'rgba(238, 96, 95, 0.34)',
+    pages: { Support: '/beanie/support/', Feedback: '/beanie/feedback/', Privacy: '/beanie/privacy-policy/' },
   },
   {
     name: 'Plink',
@@ -30,14 +31,10 @@ const apps = [
     icon: '/plink/icon.png',
     shot: { src: '/plink/in-tune.jpg', alt: 'Plink on iPhone: the D string is in tune, and the screen is green.', width: 552, height: 1200, framed: true },
     glow: 'rgba(94, 173, 139, 0.4)',
+    pages: { Support: '/plink/support/', Feedback: '/plink/feedback/', Privacy: '/plink-privacy-policy/' },
   },
 ];
 
-const help = [
-  { label: 'Beanie support', hint: 'Ask a question', href: '/beanie/support/' },
-  { label: 'Plink support', hint: 'Fix microphone problems', href: '/plink/support/' },
-  { label: 'Compass', hint: 'Feedback, privacy and all other pages', href: '/compass/' },
-];
 ---
 
 <Base
@@ -48,17 +45,6 @@ const help = [
   <DotPattern />
 
   <div class="page">
-    <nav class="glass" aria-label="Main">
-      <a class="brand wordmark" href="/" aria-label="Tiny Big Labs home">
-        <Symbol size={26} />
-        <span><span class="w1">tiny</span> <span class="w2">big</span> <span class="w3">labs</span></span>
-      </a>
-      <div>
-        <a href="#apps">Apps</a>
-        <a href="#help">Help</a>
-      </div>
-    </nav>
-
     <header>
       <Symbol class="symbol" />
       <h1 class="wordmark">
@@ -69,9 +55,9 @@ const help = [
     </header>
 
     <main>
-      <div id="apps" class="apps">
-        {apps.map(({ name, summary, status, link, icon, shot, glow }) => (
-          <article class="glass" style={`--glow: ${glow}`}>
+      {apps.map(({ name, summary, status, link, icon, shot, glow, pages }) => (
+        <article class="glass" style={`--glow: ${glow}`}>
+          <div class="body">
             <div class="about">
               <img src={icon} alt="" width="64" height="64" />
               <h2>{name}</h2>
@@ -80,18 +66,12 @@ const help = [
               <a class="glass button" href={link.href}>{link.label}</a>
             </div>
             <img class:list={['shot', { framed: shot.framed }]} src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} />
-          </article>
-        ))}
-      </div>
-
-      <section id="help" class="glass help" aria-label="Help">
-        {help.map(({ label, hint, href }) => (
-          <a href={href}>
-            {label}
-            <span class="hint">{hint}</span>
-          </a>
-        ))}
-      </section>
+          </div>
+          <nav aria-label={`${name} help`}>
+            {Object.entries(pages).map(([label, href]) => <a href={href}>{label}</a>)}
+          </nav>
+        </article>
+      ))}
     </main>
 
     <footer>
@@ -157,37 +137,6 @@ const help = [
     pointer-events: none;
   }
 
-  nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 6px 10px 6px 18px;
-    border-radius: 999px;
-  }
-
-  nav div {
-    display: flex;
-  }
-
-  nav a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 14px;
-    font-size: 0.875rem;
-    border-radius: 999px;
-  }
-
-  nav a:hover {
-    color: var(--violet-light);
-  }
-
-  nav .brand {
-    gap: 10px;
-    padding: 0;
-    font-size: 1.125rem;
-  }
-
   header {
     display: flex;
     flex-direction: column;
@@ -221,20 +170,49 @@ const help = [
     color: #cbc7c0;
   }
 
-  .apps {
+  main {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(500px, 100%), 1fr));
     gap: 20px;
-    scroll-margin-top: 24px;
   }
 
-  .apps article {
+  main article {
+    overflow: hidden;
+    background-image: radial-gradient(420px 380px at 82% 70%, var(--glow), transparent);
+  }
+
+  .body {
     display: flex;
     gap: 24px;
     height: 440px;
     padding: 32px 32px 0;
     overflow: hidden;
-    background-image: radial-gradient(420px 380px at 82% 70%, var(--glow), transparent);
+  }
+
+  nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line);
+  }
+
+  nav a {
+    display: grid;
+    place-items: center;
+    min-height: 52px;
+    font-size: 0.875rem;
+    transition: background 0.2s;
+  }
+
+  nav a + a {
+    border-left: 1px solid var(--line);
+  }
+
+  nav a:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  nav a:focus-visible {
+    outline-offset: -4px;
   }
 
   .about {
@@ -259,7 +237,7 @@ const help = [
     color: #cbc7c0;
   }
 
-  .about .hint, .hint {
+  .about .hint {
     font-size: 0.8125rem;
     color: #a8a49c;
   }
@@ -291,32 +269,6 @@ const help = [
     border: 6px solid #0b0a09;
   }
 
-  .help {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-    margin-top: 20px;
-    overflow: hidden;
-    scroll-margin-top: 24px;
-  }
-
-  .help a {
-    padding: 22px 32px;
-    transition: background 0.2s;
-  }
-
-  .help a:hover {
-    background: rgba(255, 255, 255, 0.05);
-  }
-
-  .help a:focus-visible {
-    outline-offset: -4px;
-    border-radius: 24px;
-  }
-
-  .help .hint {
-    display: block;
-  }
-
   footer {
     margin-top: 28px;
     text-align: center;
@@ -330,7 +282,7 @@ const help = [
       padding-right: max(16px, env(safe-area-inset-right));
     }
 
-    .apps article {
+    .body {
       flex-direction: column;
       height: 640px;
       padding: 24px 24px 0;
@@ -347,10 +299,6 @@ const help = [
 
     .shot {
       align-self: center;
-    }
-
-    .help a {
-      padding: 16px 24px;
     }
   }
 
