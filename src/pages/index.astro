@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import DotPattern from '../components/DotPattern.astro';
 import Symbol from '../components/Symbol.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 ---
 
 <Base title="Tiny Big Labs" description="Small apps that do one thing well. Made in London.">
@@ -12,6 +13,10 @@ import Symbol from '../components/Symbol.astro';
     <h1 class="wordmark">
       <span class="w1">tiny</span> <span class="w2">big</span> <span class="w3">labs</span>
     </h1>
+    <div class="links">
+      <a class="app" href="https://thebeanieapp.com">Beanie: track every bean you brew</a>
+      <SocialLinks />
+    </div>
   </main>
 </Base>
 
@@ -59,6 +64,31 @@ import Symbol from '../components/Symbol.astro';
     margin: 0;
     font-size: 8vmin;
     font-weight: 400;
+  }
+
+  .links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .app {
+    padding: 12px;
+    font-size: 0.875rem;
+    color: var(--violet-light);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s;
+  }
+
+  .app:hover {
+    color: var(--white);
+  }
+
+  .app:focus-visible {
+    outline: 2px solid var(--violet-light);
+    outline-offset: -2px;
+    border-radius: 10px;
   }
 
   @keyframes symbol-tap {

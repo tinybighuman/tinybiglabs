@@ -1,6 +1,7 @@
 ---
 import Base from './Base.astro';
 import Symbol from '../components/Symbol.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import '../styles/content.css';
 
 interface Props {
@@ -27,6 +28,7 @@ const { title, description = '', heading, subheading } = Astro.props;
       <slot />
       <footer>
         <p>tiny big labs · made in london</p>
+        <SocialLinks />
       </footer>
     </article>
   </main>
