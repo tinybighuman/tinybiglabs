@@ -1,10 +1,11 @@
 ---
 import ContentPage from '../layouts/ContentPage.astro';
+import ContactForm from '../components/ContactForm.astro';
 ---
 
 <ContentPage
   title="Privacy Policy · Plink · Tiny Big Labs"
-  description="Privacy Policy for Plink: Guitar Tuner — Tiny Big Labs"
+  description="How Plink: Guitar Tuner handles your data. Audio is processed on your iPhone and never recorded or sent. No accounts, analytics or ads."
   heading="Privacy Policy for Plink"
   subheading="Effective date: 28 December 2026"
 >
@@ -27,7 +28,7 @@ import ContentPage from '../layouts/ContentPage.astro';
   <section>
     <h2>Feedback you send</h2>
     <p>A report contains your text, any screenshots you add, your email address if you enter one, the app version and build, your device model and iOS version, and the instrument and tuning you chose. It never contains audio.</p>
-    <p>A report from the <a href="/plink/feedback">feedback form on this website</a> contains only what you enter in the form.</p>
+    <p>A report from the <a href="/plink/feedback/">feedback form on this website</a> contains only what you enter in the form.</p>
     <p>Both kinds of report go through our website, hosted by Netlify, to Linear, the service we use to track issues. We use them only to fix and improve Plink, and your email address only to reply. To have a report deleted, contact us with the form below.</p>
   </section>
 
@@ -39,11 +40,6 @@ import ContentPage from '../layouts/ContentPage.astro';
   <section>
     <h2>Contact</h2>
     <p>If you have a question about this policy, send us a message using the form below. The form is handled by Formspree, a third-party service. We use your email address and message only to deal with your enquiry.</p>
-    <form action="https://formspree.io/f/meenvyne" method="POST" class="contact-form">
-      <input type="hidden" name="_subject" value="Plink privacy policy enquiry" />
-      <input type="email" name="email" placeholder="Your email" aria-label="Your email" required />
-      <textarea name="message" placeholder="Your message" aria-label="Your message" rows="4" required></textarea>
-      <button type="submit">Send message</button>
-    </form>
+    <ContactForm subject="Plink privacy policy enquiry" />
   </section>
 </ContentPage>

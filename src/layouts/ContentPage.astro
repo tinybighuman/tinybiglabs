@@ -6,15 +6,16 @@ import '../styles/content.css';
 
 interface Props {
   title: string;
-  description?: string;
+  description: string;
   heading: string;
   subheading?: string;
+  noindex?: boolean;
 }
 
-const { title, description = '', heading, subheading } = Astro.props;
+const { title, description, heading, subheading, noindex } = Astro.props;
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} noindex={noindex}>
   <main>
     <article>
       <header>

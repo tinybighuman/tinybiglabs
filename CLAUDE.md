@@ -29,8 +29,11 @@ src/
       feedback.astro    # Posts to /api/plink/feedback
       support.astro     # Support URL for the App Store listing
     plink-privacy-policy.astro
+    404.astro           # Custom not-found page (noindex)
+    sitemap.xml.ts      # Builds sitemap.xml from the .astro files in src/pages
   components/
     DotPattern.astro    # Canvas-based animated dot grid background
+    ContactForm.astro   # Formspree contact form (support and privacy pages)
     SocialLinks.astro   # GitHub, Instagram, Threads, Bluesky icons (home page and content footer)
   styles/
     global.css          # Base reset, html/body, font defaults (DM Mono)
@@ -52,6 +55,8 @@ All pages use one of two layouts — never duplicate `<head>` content in pages d
 
 - **`Base.astro`** — use for pages with fully custom layouts (index)
 - **`ContentPage.astro`** — use for article-style pages; accepts `title`, `description`, `heading`, `subheading` props, and renders the shared wordmark/footer automatically
+
+`description` is required on both: it feeds the meta description and the social preview. `Base.astro` also adds the canonical URL and Open Graph tags. Pass `noindex` to keep a page out of search. End internal links with `/`, because Netlify redirects the version without it.
 
 ## Typography
 
@@ -75,6 +80,7 @@ Follows the brand guide (v2, November 2026, "atom symbol"). Fonts load once in `
 | `--vapour` | `#96928a` | Texture, captions, labels |
 | `--fog` | `#aaaaaa` | Body copy |
 | `--white` | `#ffffff` | Headings, wordmark, symbol |
+| `--field-line` | `#6f6b64` | Input borders (3:1 contrast) |
 | `--violet` | `#8b5cf6` | Ripples (shapes only, <5% of screen). Never put the logo on a violet tile |
 | `--violet-light` | `#a78bfa` | Links, focus rings (text on dark) |
 

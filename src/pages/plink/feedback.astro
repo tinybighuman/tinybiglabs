@@ -4,13 +4,13 @@ import ContentPage from '../../layouts/ContentPage.astro';
 
 <ContentPage
   title="Feedback · Plink · Tiny Big Labs"
-  description="Report a problem or suggest an idea for Plink: Guitar Tuner — Tiny Big Labs"
+  description="Report a problem or suggest an idea for Plink: Guitar Tuner, the iPhone tuner for guitar and ukulele by Tiny Big Labs."
   heading="Plink Feedback"
   subheading="Help make Plink better"
 >
   <section>
     <h2>Send feedback</h2>
-    <p>Found a problem or have an idea? Tell us here. For help with the microphone, see <a href="/plink/support">Plink Support</a>.</p>
+    <p>Found a problem or have an idea? Tell us here. For help with the microphone, see <a href="/plink/support/">Plink Support</a>.</p>
 
     <form class="contact-form" id="feedback-form">
       <fieldset>
@@ -31,7 +31,7 @@ import ContentPage from '../../layouts/ContentPage.astro';
       <!-- Bots fill this in. People do not see it. -->
       <input type="text" name="_honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
 
-      <p>We use your email address only to reply. See the <a href="/plink-privacy-policy">privacy policy</a>.</p>
+      <p>We use your email address only to reply. See the <a href="/plink-privacy-policy/">privacy policy</a>.</p>
       <button type="submit">Send feedback</button>
       <p id="form-status" role="status"></p>
     </form>
@@ -87,7 +87,6 @@ import ContentPage from '../../layouts/ContentPage.astro';
     width: auto;
     margin-right: 0.35rem;
     accent-color: var(--violet);
-    outline: revert;
   }
 
   button:disabled { opacity: 0.5; }

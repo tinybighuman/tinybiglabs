@@ -2,10 +2,23 @@
 import Base from '../layouts/Base.astro';
 import DotPattern from '../components/DotPattern.astro';
 import Symbol from '../components/Symbol.astro';
-import SocialLinks from '../components/SocialLinks.astro';
+import SocialLinks, { links } from '../components/SocialLinks.astro';
+
+const organisation = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Tiny Big Labs',
+  url: Astro.site,
+  logo: new URL('/apple-touch-icon.png', Astro.site),
+  sameAs: links.map(({ href }) => href),
+};
 ---
 
-<Base title="Tiny Big Labs" description="Small apps that do one thing well. Made in London.">
+<Base
+  title="Tiny Big Labs · Small apps that do one thing well"
+  description="Tiny Big Labs makes small apps that do one thing well, including Beanie, the coffee app that tracks every bean you brew. Made in London."
+>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(organisation)} />
   <DotPattern />
 
   <main>
